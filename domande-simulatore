@@ -1,0 +1,162 @@
+{
+  "simulator": {
+    "name": "CleanOS Oral Health & Performance Simulator",
+    "scores": {
+      "A": {
+        "name": "Oral Health → Sport Performance",
+        "max_score": 44,
+        "questions": [
+          {
+            "id": "A1",
+            "question": "Ti senti spesso stanco o il recupero ti sembra lento?",
+            "answers": ["Mai", "Raramente", "Spesso", "Sempre"],
+            "values": [0, 1, 2, 3],
+            "weight": 1.5
+          },
+          {
+            "id": "A2",
+            "question": "Stringi o digrigni i denti di giorno o di notte?",
+            "answers": ["Mai", "Raramente", "Spesso", "Sempre"],
+            "values": [0, 1, 2, 3],
+            "weight": 2
+          },
+          {
+            "id": "A3",
+            "question": "Ti capita di svegliarti con mal di testa, mandibola tesa o collo rigido?",
+            "answers": ["Mai", "Raramente", "Spesso", "Sempre"],
+            "values": [0, 1, 2, 3],
+            "weight": 1
+          },
+          {
+            "id": "A4",
+            "question": "Durante il giorno ti capita di respirare con la bocca?",
+            "answers": ["Mai", "Raramente", "Spesso", "Sempre"],
+            "values": [0, 1, 2, 3],
+            "weight": 2
+          },
+          {
+            "id": "A5",
+            "question": "Ti capita di dormire con la bocca aperta?",
+            "answers": ["Mai", "Raramente", "Spesso", "Sempre"],
+            "values": [0, 1, 2, 3],
+            "weight": 2
+          },
+          {
+            "id": "A6",
+            "question": "Ti capita di notare un sanguinamento delle gengive quando ti lavi i denti?",
+            "answers": ["Mai", "Raramente", "Spesso", "Sempre"],
+            "values": [0, 1, 2, 3],
+            "weight": 1.5
+          },
+          {
+            "id": "A7",
+            "question": "Pensi di avere l’alito cattivo in modo persistente?",
+            "answers": ["No", "A volte", "Sì"],
+            "values": [0, 1, 2],
+            "weight": 1
+          },
+          {
+            "id": "A8",
+            "question": "Il tuo dentista ti ha mai detto che hai gengivite o parodontite?",
+            "answers": ["No", "In passato", "Attualmente"],
+            "values": [0, 1, 2],
+            "weight": 2
+          },
+          {
+            "id": "A9",
+            "question": "Quand’è stata la tua ultima igiene dentale professionale?",
+            "answers": ["< 1 anno", "1–2 anni", "2–3 anni", "> 3 anni o non ricordo"],
+            "values": [0, 1, 2, 3],
+            "weight": 1
+          },
+          {
+            "id": "A10",
+            "question": "Usi abitualmente uno spazzolino elettrico?",
+            "answers": ["Sì", "A volte", "No"],
+            "values": [0, 1, 2],
+            "weight": 1
+          },
+          {
+            "id": "A11",
+            "question": "Quanto spesso usi il filo interdentale o lo scovolino?",
+            "answers": ["Ogni giorno", "Spesso", "Raramente", "Mai"],
+            "values": [0, 1, 2, 3],
+            "weight": 1
+          }
+        ]
+      },
+
+      "B": {
+        "name": "Sport Performance → Oral Health",
+        "max_score": 26.5,
+        "questions": [
+          {
+            "id": "B1",
+            "question": "Quante volte ti alleni a settimana?",
+            "answers": ["0", "1–2", "3–4", "5+"],
+            "values": [0, 1, 2, 3],
+            "weight": 1
+          },
+          {
+            "id": "B2",
+            "question": "Durante l’allenamento assumi bevande energetiche, isotoniche o pre-workout?",
+            "answers": ["No", "A volte", "Sì"],
+            "values": [0, 1, 2],
+            "weight": 2
+          },
+          {
+            "id": "B3",
+            "question": "Quante volte a settimana ti alleni in piscina?",
+            "answers": ["Mai", "1 volta", "2–3 volte", "4+ volte"],
+            "values": [0, 1, 2, 3],
+            "weight": 1.5
+          },
+          {
+            "id": "B4",
+            "question": "Quante sessioni ad alta intensità fai in una settimana tipica?",
+            "answers": ["0", "1–2", "3–4", "5+"],
+            "values": [0, 1, 2, 3],
+            "weight": 1.5
+          },
+          {
+            "id": "B5",
+            "question": "Durante la giornata quanti pasti + spuntini effettui?",
+            "answers": ["1–2", "3", "4–5", "6+"],
+            "values": [0, 1, 2, 3],
+            "weight": 1.5
+          },
+          {
+            "id": "B6",
+            "question": "Quante bevande light o zero consumi a settimana?",
+            "answers": ["Mai", "1–2 volte", "3–5 volte", "Tutti i giorni"],
+            "values": [0, 1, 2, 3],
+            "weight": 2
+          }
+        ]
+      }
+    },
+
+    "scoring_logic": {
+      "raw_score": "sum(answer_value * question_weight)",
+      "normalized": {
+        "A": "(raw_A / 44) * 100",
+        "B": "(raw_B / 26.5) * 100"
+      }
+    },
+
+    "ranges": {
+      "low": { "min": 0, "max": 33 },
+      "medium": { "min": 34, "max": 66 },
+      "high": { "min": 67, "max": 100 }
+    },
+
+    "archetypes": {
+      "A_low_B_low": "Atleta Equilibrato",
+      "A_medium_B_low": "Campanello d’Allarme",
+      "A_high_B_low": "Freno Nascosto",
+      "A_low_B_high": "Sportivo Esposto",
+      "A_medium_B_high": "Doppio Fronte",
+      "A_high_B_high": "Doppio Fronte"
+    }
+  }
+}

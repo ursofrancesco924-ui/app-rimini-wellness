@@ -1,0 +1,41 @@
+# ============================================
+# .gitignore — App Rimini Wellness
+# ============================================
+
+# --- Ambiente e credenziali ---
+.env
+credentials.json
+token.json
+
+# --- File intermedi ---
+.tmp/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# --- Node.js ---
+node_modules/
+.next/
+out/
+.vercel
+
+# --- IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# --- Log ---
+*.log
+npm-debug.log*
